@@ -1,0 +1,31 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: Gateway_Server
+  cloud:
+    gateway:
+      routes:
+        - id: WEATHER-INFORMATION-SERVICE
+          uri: lb://WEATHER-INFORMATION-SERVICE
+          predicates:
+            - Path=/api/weather, /api/weather/**
+#      discovery:
+#        locator:
+#          enabled: true
+#          lower-case-service-id: true
+#    loadbalancer:
+#      ribbon:
+#        enabled: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
